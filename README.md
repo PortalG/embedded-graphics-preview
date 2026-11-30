@@ -17,10 +17,10 @@ the box <b><i>without</i> SDL2</b>.
 # Example
 
 ```rust
-use embedded_graphic_preview::PreviewDisplay;
+use embedded_graphics_preview::PreviewDisplay;
 
-// Creating the display only requires a size.
-let mut display = PreviewDisplay::<Rgb565>::new(Size::new(500, 300));
+// Creating the display only requires a width and height.
+let mut display = PreviewDisplay::<Rgb565>::new(500, 300);
 // Generic is optional and will default to `Rgb888`.
 
 // Draw to this display like any other display.
@@ -37,7 +37,7 @@ while display.is_open() {
 
 // There are other functions for error checking and specifying creation.
 display.flush_checked().unwrap();
-let other = PreviewDisplay::new_titled("My Other Preview", Size::new(60, 70));
+let other = PreviewDisplay::new_titled("My Other Preview", 60, 70);
 ```
 
 # Contributing
@@ -76,7 +76,3 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
-
-Oh, and shout out to the
-[`embedded-graphics`](http://crates.io/crates/embedded-graphics) team! They be
-doin dark magic or somethin.

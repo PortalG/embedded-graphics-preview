@@ -15,27 +15,27 @@
 //! # Example
 //! 
 //! ```rust
-//! use embedded_graphic_preview::PreviewDisplay;
-//! 
-//! // Creating the display only requires a size.
-//! let mut display = PreviewDisplay::<Rgb565>::new(Size::new(500, 300));
+//! use embedded_graphics_preview::PreviewDisplay;
+//!
+//! // Creating the display only requires a width and height.
+//! let mut display = PreviewDisplay::<Rgb565>::new(500, 300);
 //! // Generic is optional and will default to `Rgb888`.
-//! 
+//!
 //! // Draw to this display like any other display.
 //! something_drawable.draw(&mut display)?;
-//! 
+//!
 //! // Use a while loop to keep the display open.
 //! while display.is_open() {
 //!     // Put draw calls that will change over time in the while loop.
 //!     something_that_needs_to_be_redrawn.draw(&mut display)?;
-//! 
+//!
 //!     // Make sure to repeatedly call `flush` to keep the window responsive.
 //!     display.flush();
 //! }
-//! 
+//!
 //! // There are other functions for error checking and specifying creation.
 //! display.flush_checked().unwrap();
-//! let other = PreviewDisplay::new_titled("My Other Preview", Size::new(60, 70));
+//! let other = PreviewDisplay::new_titled("My Other Preview", 60, 70);
 //! ```
 //! 
 //! # Contributing
