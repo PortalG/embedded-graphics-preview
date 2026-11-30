@@ -3,8 +3,10 @@ name = "embedded-graphics-preview"
 version = "1.0.0"
 edition = "2024"
 
+readme = "README.md"
 license = "MIT"
 authors = ["Portal (Lewie Boyce)"]
+repository = "https://github.com/PortalG/embedded-graphics-preview"
 description = """\
 An add-on for `embedded-graphics` that bridges the environment one-to-one into \
 a native, system window for accurate previewing.\
