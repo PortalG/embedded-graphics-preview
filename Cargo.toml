@@ -1,0 +1,18 @@
+[package]
+name = "embedded-graphics-preview"
+version = "1.0.0"
+edition = "2024"
+
+license = "MIT"
+authors = ["Portal (Lewie Boyce)"]
+description = """\
+An add-on for `embedded-graphics` that bridges the environment one-to-one into \
+a native, system window for accurate previewing.\
+"""
+
+[dependencies]
+embedded-graphics = "0.8"
+minifb = "0.29"
+
+[dev-dependencies]
+chrono = "0.4"
