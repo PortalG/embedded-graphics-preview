@@ -15,7 +15,7 @@ const STEPS: i32 = 10;
 
 fn main() -> Result<(), std::convert::Infallible> {
     // Create a new simulator display with 65x65 pixels.
-    let mut display = PreviewDisplay::<Rgb565>::new(65, 65);
+    let mut display = PreviewDisplay::<Rgb565>::with_color_new(65, 65);
 
     // Create styles used by the drawing operations.
     let sector_style = PrimitiveStyleBuilder::new()

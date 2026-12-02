@@ -52,7 +52,7 @@ where
 }
 
 fn main() -> Result<(), core::convert::Infallible> {
-    let mut display = PreviewDisplay::<Rgb888>::new(512, 256);
+    let mut display = PreviewDisplay::new(512, 256);
 
     // Draw the primitives using a thin stroke.
     //
@@ -70,9 +70,10 @@ fn main() -> Result<(), core::convert::Infallible> {
     position.y += 64 + PADDING;
     draw_primitives(&mut display.translated(position), 10)?;
 
-    while display.is_open() {
-        display.flush();
-    }
+    // No longer needed as of v1.1.1.
+    // while display.is_open() {
+    //     display.flush();
+    // }
 
     Ok(())
 }

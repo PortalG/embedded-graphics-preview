@@ -2,54 +2,61 @@
 
 # Embedded Graphics Preview
 
-<b>Embedded Graphics Preview</b> (<b>`embedded-graphics-preview`</b>) is an
-add-on for [`embedded-graphics`](https://crates.io/crates/embedded-graphics)
-that bridges the environment <b>one-to-one</b> into a <i>native</i>, system
-window for accurate previewing.
+<b>Embedded Graphics Preview</b>
+([<b>`embedded-graphics-preview`</b>](https://crates.io/crates/embedded-graphics-preview))
+is an add-on for [`embedded-graphics`](https://crates.io/crates/embedded-graphics)
+that embeds the real environment into a native, system window for accurate
+previewing.
 
-Unlike
-[`embedded-graphics-simulator`](http://crates.io/crates/embedded-graphics-simulator),
-this implementation uses [`minifb`](https://crates.io/crates/minifb) as its
-backend, allowing for <b><i>universal</i> compatibility</b> with <b>Windows</b>,
-<b>macOS</b>, <b>X11</b> (Linux, FreeBSD, etc.), and <b>Linux Wayland</b> out of
-the box <b><i>without</i> SDL2</b>.
+This implementation uses [`minifb`](https://crates.io/crates/minifb) as its
+backend, allowing for greater compatibility across <b>Windows</b>, <b>macOS</b>, 
+<b>X11</b> (Linux, FreeBSD, etc.), and <b>Linux Wayland</b> out of the box, and 
+<b><i>without</i> SDL2</b>.
 
 # Example
+
+```toml
+[dependencies]
+embedded-graphics-preview = "1.1"
+```
 
 ```rust
 use embedded_graphics_preview::PreviewDisplay;
 
-// Creating the display only requires a width and height.
-let mut display = PreviewDisplay::<Rgb565>::new(500, 300);
-// Generic is optional and will default to `Rgb888`.
+// Creating an `Rgb888` preview display only requires a width and height.
+let mut display = PreviewDisplay::new(500, 300);
 
-// Draw to this display like any other display.
+// Use `with_color` functions to specify color-mapping.
+let mut bi_display = PreviewDisplay::<BinaryColor>::with_color_new(300, 100);
+
+// Draw to the display like any other display.
 something_drawable.draw(&mut display)?;
 
-// Use a while loop to keep the display open.
+// Use a while loop if the display needs to update over time. (optional)
 while display.is_open() {
     // Put draw calls that will change over time in the while loop.
     something_that_needs_to_be_redrawn.draw(&mut display)?;
 
-    // Make sure to repeatedly call `flush` to keep the window responsive.
+    // Repeatedly call `flush` to keep the window responsive and the
+    // frame-buffer flushing.
     display.flush();
 }
 
-// There are other functions for error checking and specifying creation.
-display.flush_checked().unwrap();
-let other = PreviewDisplay::new_titled("My Other Preview", 60, 70);
+// Use other functions if error handling or creation specifying is needed.
+display.try_flush().unwrap();
+let other = PreviewDisplay::new_titled("My Other Preview", 600, 700);
 ```
 
 # Contributing
 
-Even though this repository is at a <i>mostly</i> finished state, all ideas are
-welcome! I try not to be picky.
+Even though this repository is at a mostly finished state, all ideas are
+welcome! I <i>try</i> not to be picky.
 
-<b>Just don't AI slope the <i>entirety</i> of your PR!!!</b>
+<b>Just don't AI slope the entirety of your PR!!!</b>
 
 # License
 
-Apart from the examples <b>which were ported <i>directly</i> from</b>
+Apart from the examples ported directly from
 [`embedded-graphics`](https://crates.io/crates/embedded-graphics), everything
 here is licensed under [MIT](LICENSE).
 

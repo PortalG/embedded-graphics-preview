@@ -15,7 +15,7 @@ use embedded_graphics_preview::PreviewDisplay;
 
 fn main() -> Result<(), std::convert::Infallible> {
     // Create a new preview display with 128x64 pixels.
-    let mut display = PreviewDisplay::<BinaryColor>::new(128, 64);
+    let mut display = PreviewDisplay::<BinaryColor>::with_color_new(128, 64);
 
     // Create styles used by the drawing operations.
     let thin_stroke = PrimitiveStyle::with_stroke(BinaryColor::On, 1);
@@ -65,9 +65,10 @@ fn main() -> Result<(), std::convert::Infallible> {
     )
     .draw(&mut display)?;
 
-    while display.is_open() {
-        display.flush();
-    }
+    // No longer needed as of v1.1.1.
+    // while display.is_open() {
+    //     display.flush();
+    // }
 
     Ok(())
 }

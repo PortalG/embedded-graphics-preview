@@ -166,7 +166,7 @@ where
 }
 
 fn main() -> Result<(), core::convert::Infallible> {
-    let mut display = PreviewDisplay::<BinaryColor>::new(256, 256);
+    let mut display = PreviewDisplay::<BinaryColor>::with_color_new(256, 256);
 
     let clock_face = create_face(&display);
 

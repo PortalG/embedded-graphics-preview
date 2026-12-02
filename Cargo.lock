@@ -132,7 +132,7 @@ dependencies = [
 
 [[package]]
 name = "embedded-graphics-preview"
-version = "1.0.1"
+version = "1.1.1"
 dependencies = [
  "chrono",
  "embedded-graphics",
